@@ -1,0 +1,58 @@
+<div class="container mx-auto p-5">
+
+  <h2 class="text-2xl font-bold mb-4">Data Viewer</h2>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center py-4 text-gray-600">
+    Loading data...
+  </div>
+
+  <!-- No Data -->
+  <div *ngIf="!loading && records.length === 0" class="text-center py-4 text-gray-500">
+    No data found.
+  </div>
+
+  <!-- Table Section -->
+  <div *ngIf="records.length > 0" class="overflow-auto border rounded-lg shadow">
+    <table class="w-full border-collapse">
+      <thead class="bg-gray-200">
+        <tr>
+          <!-- Modify headers based on your JSON structure -->
+          <th class="border p-3 text-left">ID</th>
+          <th class="border p-3 text-left">Name</th>
+          <th class="border p-3 text-left">Bio</th>
+          <th class="border p-3 text-left">Language</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of records" class="odd:bg-white even:bg-gray-50">
+          <td class="border p-3">{{ item.id }}</td>
+          <td class="border p-3">{{ item.name }}</td>
+          <td class="border p-3">{{ item.bio }}</td>
+           <td class="border p-3">{{ item.language }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="flex items-center justify-center gap-4 mt-5">
+
+    <button 
+      (click)="prevPage()" 
+      [disabled]="page === 1"
+      class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 disabled:opacity-50 disabled:cursor-not-allowed">
+      Prev
+    </button>
+
+    <span class="text-lg font-semibold">Page {{ page }}</span>
+
+    <button 
+      (click)="nextPage()"
+      class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+      Next
+    </button>
+
+  </div>
+</div>
